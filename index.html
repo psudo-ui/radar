@@ -64,6 +64,21 @@ td.note{color:var(--muted);font-size:12px}
 .essay p{font-family:var(--serif);font-size:18px;line-height:1.7;color:#d9d9d6;margin:0 0 1.1em}
 .foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
 #agenda table,#level table{min-width:520px}
+.kl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.kl{border:1px solid var(--line);border-radius:3px;padding:10px;background:#0d0e10;min-width:0}
+.kl-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.kl-name{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.kl-px{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.bias{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px;letter-spacing:.06em;white-space:nowrap}
+.b-bull{background:rgba(33,197,93,.15);color:var(--up)}.b-bear{background:rgba(240,72,62,.15);color:var(--down)}.b-net{background:rgba(255,160,40,.15);color:var(--amber)}
+.kl table{font-size:11px;font-family:var(--mono)}
+.kl th,.kl td{padding:4px 3px;text-align:right}
+.kl th:first-child,.kl td:first-child{text-align:left}
+.kl td.s{color:var(--down)}.kl td.r{color:var(--up)}.kl td.p{color:var(--amber)}
+.kl-f{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.6}
+.kl-f b{font-weight:500}
+.kl-note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.kl-note summary{cursor:pointer;color:var(--fg)}
 .err{color:var(--muted);font-size:12px;font-family:var(--mono)}
 </style>
 </head>
@@ -114,10 +129,24 @@ td.note{color:var(--muted);font-size:12px}
     </section>
   </div>
 
+
+  <section class="panel" style="margin-top:12px" id="keylevel">
+    <div class="ph"><span>Key level &amp; bias · harian / mingguan</span><small id="kl-upd">memuat…</small></div>
+    <div class="kl-grid" id="kl-grid"></div>
+    <div class="kl-note">
+      Level dihitung otomatis dari candle harian dan mingguan Binance yang sudah ditutup. Candle harian berganti pukul 07.00 WIB, mingguan setiap Senin 07.00 WIB. Emas memakai PAXG (token yang dijamin emas fisik) sebagai pendekatan harga XAU; selisihnya kecil tapi bisa melebar saat akhir pekan.
+      <details><summary>Cara bias ditentukan</summary>
+      Empat syarat, masing-masing +1 jika terpenuhi dan −1 jika tidak: (1) harga di atas EMA20 harian, (2) EMA20 harian di atas EMA50 harian, (3) harga di atas pivot mingguan, (4) harga di atas pivot harian. Skor +2 atau lebih = <b>Bullish</b>, −2 atau kurang = <b>Bearish</b>, selain itu <b>Netral</b>. Pivot klasik: P = (H+L+C)/3, R1 = 2P−L, S1 = 2P−H, R2 = P+(H−L), S2 = P−(H−L), dari candle sebelumnya. Ini aturan teknikal sederhana untuk membantu membaca arah, bukan sinyal beli atau jual.
+      </details>
+    </div>
+  </section>
+
   <section class="panel" style="margin-top:12px" id="chart">
     <div class="ph"><span>Grafik</span><small>Crypto &amp; forex realtime · indeks dan komoditas bisa tertunda</small></div>
     <div class="chart-tabs" id="tabs">
       <button data-s="BITSTAMP:BTCUSD" class="on">BTC</button>
+      <button data-s="BINANCE:ETHUSDT">ETH</button>
+      <button data-s="BINANCE:SOLUSDT">SOL</button>
       <button data-s="FOREXCOM:SPXUSD">S&amp;P 500</button>
       <button data-s="FOREXCOM:NSXUSD">Nasdaq</button>
       <button data-s="FOREXCOM:DJI">Dow</button>
@@ -131,7 +160,7 @@ td.note{color:var(--muted);font-size:12px}
 
   <div class="grid g-two">
     <section class="panel" id="harian">
-      <div class="ph"><span>Angka harian</span><small>Diperbarui tiap pagi</small></div>
+      <div class="ph"><span>Angka harian · crypto &amp; emas</span><small>Diperbarui tiap pagi</small></div>
       <div class="scroll"><table><thead><tr><th>Indikator</th><th style="text-align:right">Nilai</th><th>Catatan</th></tr></thead><tbody id="ind-body"></tbody></table></div>
     </section>
     <section class="panel" id="etf">
@@ -199,7 +228,7 @@ td.note{color:var(--muted);font-size:12px}
     sig.forEach(s=>{const tr=el('tr');const a=el('td');a.append(el('div',null,s.sinyal),el('div','note',s.catatan));const b=el('td');b.append(el('span','tag '+(cls[s.status]||'t-belum'),s.status));tr.append(a,b);sb.append(tr);});
     // indikator
     const ib=$('ind-body'); ib.replaceChildren();
-    (d.indikator||[]).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.nama),el('td','num',fmtInd(r)),el('td','note',(r.catatan||'')+' · '+tgl(r.tanggal)));ib.append(tr);});
+    (d.indikator||[]).filter(r=>r.kelompok==='Crypto'||/^gold/.test(r.id)).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.nama),el('td','num',fmtInd(r)),el('td','note',(r.catatan||'')+' · '+tgl(r.tanggal)));ib.append(tr);});
     // etf
     const rows=d.etf_mingguan||[]; const mx=Math.max(1,...rows.map(r=>Math.abs(r.aliran_juta_usd)));
     const er=$('etf-rows'); er.replaceChildren(); let tot=0;
@@ -256,6 +285,67 @@ td.note{color:var(--muted);font-size:12px}
     ws.onerror=()=>{try{ws.close();}catch(e){}};
   }
   seedBtc().then(connect);
+
+
+  // Key level & bias (Binance, candle tertutup)
+  const KL=[
+    {sym:'BTCUSDT',name:'BITCOIN',d:0},
+    {sym:'ETHUSDT',name:'ETHEREUM',d:2},
+    {sym:'SOLUSDT',name:'SOLANA',d:2},
+    {sym:'PAXGUSDT',name:'EMAS (PAXG)',d:2}
+  ];
+  const API='https://data-api.binance.vision/api/v3/';
+  const klState={};
+  function ema(arr,n){const k=2/(n+1);let e=arr.slice(0,n).reduce((a,b)=>a+b,0)/n;for(let i=n;i<arr.length;i++)e=arr[i]*k+e*(1-k);return e;}
+  function piv(h,l,c){const p=(h+l+c)/3;return {s2:p-(h-l),s1:2*p-h,p:p,r1:2*p-l,r2:p+(h-l),h:h,l:l};}
+  async function loadKL(a){
+    const [dd,ww]=await Promise.all([
+      fetch(API+'klines?symbol='+a.sym+'&interval=1d&limit=61').then(r=>r.json()),
+      fetch(API+'klines?symbol='+a.sym+'&interval=1w&limit=2').then(r=>r.json())
+    ]);
+    const closedD=dd.slice(0,-1), closes=closedD.map(c=>+c[4]);
+    const pd=closedD[closedD.length-1], pw=ww[0];
+    klState[a.sym]={a:a,day:piv(+pd[2],+pd[3],+pd[4]),week:piv(+pw[2],+pw[3],+pw[4]),e20:ema(closes,20),e50:ema(closes,50),px:+dd[dd.length-1][4]};
+  }
+  function fmtA(v,d){return '$'+nf(d).format(v);}
+  function renderKL(){
+    const g=$('kl-grid'); g.replaceChildren();
+    KL.forEach(a=>{const st=klState[a.sym]; if(!st) return;
+      const px=st.px, f=[
+        [px>st.e20,'Harga '+(px>st.e20?'di atas':'di bawah')+' EMA20 harian'],
+        [st.e20>st.e50,'EMA20 '+(st.e20>st.e50?'di atas':'di bawah')+' EMA50 harian'],
+        [px>st.week.p,'Harga '+(px>st.week.p?'di atas':'di bawah')+' pivot mingguan'],
+        [px>st.day.p,'Harga '+(px>st.day.p?'di atas':'di bawah')+' pivot harian']];
+      const score=f.reduce((s,x)=>s+(x[0]?1:-1),0);
+      const bias=score>=2?['BULLISH','b-bull']:score<=-2?['BEARISH','b-bear']:['NETRAL','b-net'];
+      const card=el('div','kl');
+      const top=el('div','kl-top');
+      const left=el('div');left.append(el('div','kl-name',a.name),el('div','kl-px',fmtA(px,a.d)));
+      top.append(left,el('span','bias '+bias[1],bias[0]+' '+(score>0?'+':score<0?'−':'')+Math.abs(score)));
+      const td=px>=1000?0:2;const t=el('table');const hr=el('tr');['','S2','S1','P','R1','R2'].forEach(h=>hr.append(el('th',null,h)));const th=el('thead');th.append(hr);t.append(th);
+      const tb=el('tbody');
+      [['Harian',st.day],['Mingguan',st.week]].forEach(([lab,v])=>{const tr=el('tr');tr.append(el('td',null,lab),el('td','s',nf(td).format(v.s2)),el('td','s',nf(td).format(v.s1)),el('td','p',nf(td).format(v.p)),el('td','r',nf(td).format(v.r1)),el('td','r',nf(td).format(v.r2)));tb.append(tr);});
+      [['High/Low hari lalu',st.day],['High/Low minggu lalu',st.week]].forEach(([lab,v])=>{const tr=el('tr');const c1=el('td',null,lab);c1.colSpan=3;const c2=el('td',null,nf(td).format(v.h)+' / '+nf(td).format(v.l));c2.colSpan=3;tr.append(c1,c2);tb.append(tr);});
+      t.append(tb);
+      const fl=el('div','kl-f');f.forEach(x=>{const line=el('div');const mk=el('b',x[0]?'up':'down',x[0]?'✓ ':'✗ ');line.append(mk,document.createTextNode(x[1]));fl.append(line);});
+      const sc=el('div','scroll');sc.append(t);
+      card.append(top,sc,fl);g.append(card);});
+    if(!g.children.length) g.append(el('div','err','Data key level belum tersambung.'));
+  }
+  async function refreshKL(){
+    await Promise.all(KL.map(a=>loadKL(a).catch(()=>{})));
+    renderKL();
+    $('kl-upd').textContent='diperbarui '+new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'})+' WIB';
+  }
+  async function tickKL(){
+    try{
+      const q=encodeURIComponent(JSON.stringify(KL.map(a=>a.sym)));
+      const r=await fetch(API+'ticker/price?symbols='+q).then(r=>r.json());
+      r.forEach(x=>{if(klState[x.symbol])klState[x.symbol].px=+x.price;});
+      renderKL();
+    }catch(e){}
+  }
+  refreshKL(); setInterval(refreshKL,10*60*1000); setInterval(tickKL,15000);
 
   // Grafik TradingView
   function loadChart(sym){
