@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Pasar | radar.glasnco.com</title>
+<meta name="description" content="Pantauan harian crypto, indeks AS, dolar dan komoditas, dengan checklist sinyal pemulihan dan analisis harian.">
+<style>
+:root{
+  --bg:#0a0a0a;--panel:#111214;--line:#24262a;--fg:#e8e8e6;--muted:#8b8d91;
+  --amber:#ffa028;--up:#21c55d;--down:#f0483e;--warn:#f5b301;
+  --mono:ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--amber)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#050505;position:sticky;top:0;z-index:5}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.08em;color:var(--amber);font-size:15px}
+.brand span{color:var(--muted);font-weight:400;letter-spacing:0;margin-left:8px;font-size:12px}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.clock b{color:var(--fg);font-weight:600}
+.tape{border-bottom:1px solid var(--line);min-height:46px;background:#050505}
+.grid{display:grid;gap:12px;margin-top:12px}
+.g-main{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.g-main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.g-two{grid-template-columns:1fr 1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.ph small{color:var(--muted);letter-spacing:0;text-transform:none;font-size:11px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
+.live-dot.on{background:var(--up);box-shadow:0 0 6px var(--up)}
+.big{font-family:var(--mono);font-size:clamp(30px,6vw,44px);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.chg{font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;margin-left:8px}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-family:var(--mono);font-size:12px}
+.stats div span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.spark{width:100%;height:110px;display:block;margin-top:10px}
+.sig-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.sig-score{font-family:var(--mono);font-size:34px;font-weight:600;color:var(--amber)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid #1a1c1f;vertical-align:top}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.note{color:var(--muted);font-size:12px}
+.scroll{overflow-x:auto}
+.tag{font-family:var(--mono);font-size:10px;padding:1px 6px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.t-ya{color:var(--up)}.t-belum{color:var(--muted)}.t-tunggu{color:var(--warn)}
+.chart-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chart-tabs button{font-family:var(--mono);font-size:11px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:5px 9px;cursor:pointer}
+.chart-tabs button.on{color:#000;background:var(--amber);border-color:var(--amber)}
+.tv-chart{height:460px}
+.etf-row{display:grid;grid-template-columns:52px 1fr 64px;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;margin:5px 0}
+.etf-track{height:14px;background:#17191c;border-radius:2px;position:relative;overflow:hidden}
+.etf-track i{position:absolute;top:0;bottom:0;right:0;background:var(--down)}
+.etf-track i.pos{left:0;right:auto;background:var(--up)}
+.essay{max-width:720px;margin:28px auto 0}
+.essay .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.essay h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,4.5vw,34px);line-height:1.2;margin:8px 0 6px}
+.essay .by{font-size:12px;color:var(--muted);font-family:var(--mono);margin-bottom:18px}
+.essay p{font-family:var(--serif);font-size:18px;line-height:1.7;color:#d9d9d6;margin:0 0 1.1em}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+#agenda table,#level table{min-width:520px}
+.err{color:var(--muted);font-size:12px;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">RADAR<span>radar.glasnco.com</span></div>
+  <div class="clock"><b id="clock">--:--:--</b> WIB<br><span id="updated">Data harian: —</span></div>
+</header>
+
+<div class="tape">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[
+      {"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
+      {"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
+      {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+      {"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},
+      {"proName":"FOREXCOM:DJI","title":"Dow Jones"},
+      {"proName":"TVC:DXY","title":"DXY"},
+      {"proName":"OANDA:XAUUSD","title":"Emas"},
+      {"proName":"TVC:UKOIL","title":"Brent"},
+      {"proName":"FX_IDC:USDIDR","title":"USD/IDR"}
+    ],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"id"}
+    </script>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid g-main">
+    <section class="panel" id="btc">
+      <div class="ph"><span><i class="live-dot" id="dot"></i>BTC/USDT · Live</span><small id="btc-src">Binance</small></div>
+      <div><span class="big" id="btc-price">—</span><span class="chg" id="btc-chg"></span></div>
+      <div class="stats">
+        <div><span>Tertinggi 24j</span><b id="btc-hi">—</b></div>
+        <div><span>Terendah 24j</span><b id="btc-lo">—</b></div>
+        <div><span>Dari puncak</span><b id="btc-dd" class="down">—</b></div>
+      </div>
+      <svg class="spark" id="btc-spark" viewBox="0 0 400 110" preserveAspectRatio="none" role="img" aria-label="Grafik harga Bitcoin per menit, 2 jam terakhir"></svg>
+      <div class="err" id="btc-err" hidden>Data live belum tersambung. Harga di pita atas tetap berjalan.</div>
+    </section>
+
+    <section class="panel" id="sinyal">
+      <div class="ph"><span>Checklist sinyal pemulihan</span><small id="sig-date"></small></div>
+      <div class="sig-head"><span class="sig-score" id="sig-score">—</span><span class="muted" id="sig-text">sinyal terpenuhi</span></div>
+      <div class="bar"><i id="sig-bar" style="width:0"></i></div>
+      <div class="scroll"><table><thead><tr><th>Sinyal</th><th>Status</th></tr></thead><tbody id="sig-body"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:12px" id="chart">
+    <div class="ph"><span>Grafik</span><small>Crypto &amp; forex realtime · indeks dan komoditas bisa tertunda</small></div>
+    <div class="chart-tabs" id="tabs">
+      <button data-s="BITSTAMP:BTCUSD" class="on">BTC</button>
+      <button data-s="FOREXCOM:SPXUSD">S&amp;P 500</button>
+      <button data-s="FOREXCOM:NSXUSD">Nasdaq</button>
+      <button data-s="FOREXCOM:DJI">Dow</button>
+      <button data-s="TVC:DXY">DXY</button>
+      <button data-s="OANDA:XAUUSD">Emas</button>
+      <button data-s="TVC:UKOIL">Brent</button>
+      <button data-s="FX_IDC:USDIDR">USD/IDR</button>
+    </div>
+    <div class="tv-chart" id="tv-chart"></div>
+  </section>
+
+  <div class="grid g-two">
+    <section class="panel" id="harian">
+      <div class="ph"><span>Angka harian</span><small>Diperbarui tiap pagi</small></div>
+      <div class="scroll"><table><thead><tr><th>Indikator</th><th style="text-align:right">Nilai</th><th>Catatan</th></tr></thead><tbody id="ind-body"></tbody></table></div>
+    </section>
+    <section class="panel" id="etf">
+      <div class="ph"><span>Dana ETF Bitcoin per minggu</span><small>juta USD</small></div>
+      <div id="etf-rows"></div>
+      <div class="muted" style="font-size:12px;margin-top:8px">Total: <b id="etf-total" class="down">—</b> juta USD</div>
+    </section>
+    <section class="panel" id="level">
+      <div class="ph"><span>Level penting</span></div>
+      <div class="scroll"><table><thead><tr><th>Aset</th><th style="text-align:right">Level</th><th>Jenis</th><th>Artinya</th></tr></thead><tbody id="lvl-body"></tbody></table></div>
+    </section>
+    <section class="panel" id="agenda">
+      <div class="ph"><span>Agenda</span></div>
+      <div class="scroll"><table><thead><tr><th>Tanggal</th><th>Acara</th><th>Kenapa penting</th></tr></thead><tbody id="ag-body"></tbody></table></div>
+    </section>
+  </div>
+
+  <article class="essay" id="esai">
+    <div class="kicker">Analisis harian</div>
+    <h2 id="es-judul">—</h2>
+    <div class="by" id="es-by">—</div>
+    <div id="es-body"></div>
+  </article>
+
+  <footer class="foot">
+    Esai dan checklist ditulis otomatis oleh AI (Claude) dari berita dan data pasar publik, dan bisa keliru. Ini bukan saran investasi; keputusan dan risikonya ada pada pembaca.<br>
+    Pita harga dan grafik oleh <a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView</a>. Harga BTC live dari data publik Binance.
+  </footer>
+</main>
+
+<script id="seed" type="application/json"></script>
+<script>
+(function(){
+  const nf = (d) => new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const bulan=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const tgl=(s)=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+bulan[+m[2]-1]+' '+m[1]:(s||'');};
+  const $=(id)=>document.getElementById(id);
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+  let ATH=126080;
+
+  // Jam WIB
+  function tick(){$('clock').textContent=new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour12:false});}
+  tick(); setInterval(tick,1000);
+
+  // Data harian
+  async function loadData(){
+    try{const r=await fetch('data/radar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok) return await r.json();}catch(e){}
+    try{const s=$('seed').textContent.trim(); if(s) return JSON.parse(s);}catch(e){}
+    return null;
+  }
+  const FMT={btc_price:['$',0],btc_ath:['$',0],btc_accum_30d:['',0,' BTC'],dxy:['',2],payrolls:['',0],gold:['$',2],gold_ath:['$',0],brent:['$',2],wti:['$',2]};
+  function fmtInd(r){const f=FMT[r.id]||['',2];const v=Number(r.nilai);const s=(f[0])+nf(f[1]).format(Math.abs(v))+(f[2]||'');return (v<0?'−':(r.id==='payrolls'?'+':''))+s;}
+
+  function render(d){
+    if(!d){return;}
+    $('updated').textContent='Data harian: '+tgl(d.diperbarui);
+    const ath=(d.indikator||[]).find(r=>r.id==='btc_ath'); if(ath) ATH=Number(ath.nilai);
+    // sinyal
+    const sig=d.sinyal||[]; const ok=sig.filter(s=>s.status==='Terpenuhi').length;
+    $('sig-score').textContent=ok+'/'+sig.length;
+    $('sig-bar').style.width=(sig.length?ok/sig.length*100:0)+'%';
+    $('sig-date').textContent=tgl(d.diperbarui);
+    const cls={Terpenuhi:'t-ya',Belum:'t-belum',Menunggu:'t-tunggu'};
+    const sb=$('sig-body'); sb.replaceChildren();
+    sig.forEach(s=>{const tr=el('tr');const a=el('td');a.append(el('div',null,s.sinyal),el('div','note',s.catatan));const b=el('td');b.append(el('span','tag '+(cls[s.status]||'t-belum'),s.status));tr.append(a,b);sb.append(tr);});
+    // indikator
+    const ib=$('ind-body'); ib.replaceChildren();
+    (d.indikator||[]).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.nama),el('td','num',fmtInd(r)),el('td','note',(r.catatan||'')+' · '+tgl(r.tanggal)));ib.append(tr);});
+    // etf
+    const rows=d.etf_mingguan||[]; const mx=Math.max(1,...rows.map(r=>Math.abs(r.aliran_juta_usd)));
+    const er=$('etf-rows'); er.replaceChildren(); let tot=0;
+    rows.forEach(r=>{tot+=r.aliran_juta_usd;const row=el('div','etf-row');const tr=el('div','etf-track');const i=el('i',r.aliran_juta_usd>=0?'pos':'');i.style.width=(Math.abs(r.aliran_juta_usd)/mx*100)+'%';tr.append(i);
+      const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(r.minggu_berakhir);row.append(el('span','muted',m?(+m[3])+' '+bulan[+m[2]-1]:r.minggu_berakhir),tr,el('span',r.aliran_juta_usd<0?'down':'up',(r.aliran_juta_usd<0?'−':'+')+nf(0).format(Math.abs(r.aliran_juta_usd))));er.append(row);});
+    $('etf-total').textContent=(tot<0?'−':'+')+nf(0).format(Math.abs(tot)); $('etf-total').className=tot<0?'down':'up';
+    // level
+    const lb=$('lvl-body'); lb.replaceChildren();
+    (d.level||[]).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.aset),el('td','num',r.label),el('td',null,r.jenis),el('td','note',r.arti));lb.append(tr);});
+    // agenda
+    const ab=$('ag-body'); ab.replaceChildren();
+    (d.agenda||[]).forEach(r=>{const tr=el('tr');tr.append(el('td','num',tgl(r.tanggal)+(r.waktu?' · '+r.waktu:'')),el('td',null,r.acara),el('td','note',r.kenapa));ab.append(tr);});
+    // esai
+    const e=d.esai||{}; $('es-judul').textContent=e.judul||'';
+    $('es-by').textContent=tgl(e.tanggal)+' · Ditulis oleh AI (Claude)';
+    const eb=$('es-body'); eb.replaceChildren(); (e.paragraf||[]).forEach(p=>eb.append(el('p',null,p)));
+  }
+  loadData().then(render);
+
+  // BTC live (Binance data publik, tanpa API key)
+  const pts=[]; let ws, retry=0;
+  function drawSpark(){
+    const svg=$('btc-spark'); if(pts.length<2) return;
+    const W=400,H=110,p=6; const lo=Math.min(...pts.map(x=>x[1])),hi=Math.max(...pts.map(x=>x[1]));
+    const x=(i)=>p+i*(W-2*p)/(pts.length-1), y=(v)=>H-p-(v-lo)/((hi-lo)||1)*(H-2*p);
+    const d=pts.map((q,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ');
+    const up=pts[pts.length-1][1]>=pts[0][1]; const c=up?'#21c55d':'#f0483e';
+    svg.innerHTML='<path d="'+d+' L'+x(pts.length-1).toFixed(1)+' '+H+' L'+p+' '+H+' Z" fill="'+c+'" fill-opacity="0.08"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+  }
+  function setPrice(c,P,h,l){
+    $('btc-price').textContent='$'+nf(0).format(c);
+    if(P!=null){$('btc-chg').textContent=(P>=0?'+':'−')+nf(2).format(Math.abs(P))+'%';$('btc-chg').className='chg '+(P>=0?'up':'down');}
+    if(h!=null)$('btc-hi').textContent='$'+nf(0).format(h);
+    if(l!=null)$('btc-lo').textContent='$'+nf(0).format(l);
+    const dd=(c/ATH-1)*100; $('btc-dd').textContent=(dd<0?'−':'+')+nf(1).format(Math.abs(dd))+'%';
+  }
+  async function seedBtc(){
+    try{
+      const [t,k]=await Promise.all([
+        fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT').then(r=>r.json()),
+        fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=120').then(r=>r.json())
+      ]);
+      k.forEach(c=>pts.push([c[0],+c[4]])); drawSpark();
+      setPrice(+t.lastPrice,+t.priceChangePercent,+t.highPrice,+t.lowPrice);
+    }catch(e){$('btc-err').hidden=false;}
+  }
+  function connect(){
+    try{ws=new WebSocket('wss://data-stream.binance.vision/stream?streams=btcusdt@ticker/btcusdt@kline_1m');}catch(e){$('btc-err').hidden=false;return;}
+    ws.onopen=()=>{retry=0;$('dot').classList.add('on');$('btc-err').hidden=true;};
+    ws.onmessage=(ev)=>{const m=JSON.parse(ev.data);const d=m.data;if(!d)return;
+      if(d.e==='24hrTicker'){setPrice(+d.c,+d.P,+d.h,+d.l);}
+      else if(d.e==='kline'){const k=d.k;const last=pts[pts.length-1];if(last&&last[0]===k.t){last[1]=+k.c;}else{pts.push([k.t,+k.c]);if(pts.length>120)pts.shift();}drawSpark();}};
+    ws.onclose=()=>{$('dot').classList.remove('on');retry=Math.min(retry+1,6);setTimeout(connect,1000*2**retry);};
+    ws.onerror=()=>{try{ws.close();}catch(e){}};
+  }
+  seedBtc().then(connect);
+
+  // Grafik TradingView
+  function loadChart(sym){
+    const box=$('tv-chart'); box.replaceChildren();
+    const c=el('div','tradingview-widget-container');c.style.height='100%';
+    const w=el('div','tradingview-widget-container__widget');w.style.height='100%';
+    const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
+    s.textContent=JSON.stringify({autosize:true,symbol:sym,interval:'240',timezone:'Asia/Jakarta',theme:'dark',style:'1',locale:'id',backgroundColor:'#111214',gridColor:'rgba(255,255,255,0.04)',hide_side_toolbar:false,allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});
+    c.append(w,s); box.append(c);
+  }
+  $('tabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));loadChart(b.dataset.s);});
+  loadChart('BITSTAMP:BTCUSD');
+})();
+</script>
+</body>
+</html>
