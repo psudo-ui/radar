@@ -94,7 +94,6 @@ td.note{color:var(--muted);font-size:12px}
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
     {"symbols":[
       {"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},
-      {"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},
       {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
       {"proName":"FOREXCOM:NSXUSD","title":"Nasdaq 100"},
       {"proName":"FOREXCOM:DJI","title":"Dow Jones"},
@@ -131,7 +130,7 @@ td.note{color:var(--muted);font-size:12px}
 
 
   <section class="panel" style="margin-top:12px" id="keylevel">
-    <div class="ph"><span>Key level &amp; bias · harian / mingguan</span><small id="kl-upd">memuat…</small></div>
+    <div class="ph"><span>Key level &amp; bias BTC dan emas · harian / mingguan</span><small id="kl-upd">memuat…</small></div>
     <div class="kl-grid" id="kl-grid"></div>
     <div class="kl-note">
       Level dihitung otomatis dari candle harian dan mingguan Binance yang sudah ditutup. Candle harian berganti pukul 07.00 WIB, mingguan setiap Senin 07.00 WIB. Emas memakai PAXG (token yang dijamin emas fisik) sebagai pendekatan harga XAU; selisihnya kecil tapi bisa melebar saat akhir pekan.
@@ -142,18 +141,10 @@ td.note{color:var(--muted);font-size:12px}
   </section>
 
   <section class="panel" style="margin-top:12px" id="chart">
-    <div class="ph"><span>Grafik</span><small>Crypto &amp; forex realtime · indeks dan komoditas bisa tertunda</small></div>
+    <div class="ph"><span>Grafik · EMA20, EMA50, RSI14</span><small>Default harian; timeframe bisa diganti di grafik</small></div>
     <div class="chart-tabs" id="tabs">
       <button data-s="BITSTAMP:BTCUSD" class="on">BTC</button>
-      <button data-s="BINANCE:ETHUSDT">ETH</button>
-      <button data-s="BINANCE:SOLUSDT">SOL</button>
-      <button data-s="FOREXCOM:SPXUSD">S&amp;P 500</button>
-      <button data-s="FOREXCOM:NSXUSD">Nasdaq</button>
-      <button data-s="FOREXCOM:DJI">Dow</button>
-      <button data-s="TVC:DXY">DXY</button>
       <button data-s="OANDA:XAUUSD">Emas</button>
-      <button data-s="TVC:UKOIL">Brent</button>
-      <button data-s="FX_IDC:USDIDR">USD/IDR</button>
     </div>
     <div class="tv-chart" id="tv-chart"></div>
   </section>
@@ -290,8 +281,6 @@ td.note{color:var(--muted);font-size:12px}
   // Key level & bias (Binance, candle tertutup)
   const KL=[
     {sym:'BTCUSDT',name:'BITCOIN',d:0},
-    {sym:'ETHUSDT',name:'ETHEREUM',d:2},
-    {sym:'SOLUSDT',name:'SOLANA',d:2},
     {sym:'PAXGUSDT',name:'EMAS (PAXG)',d:2}
   ];
   const API='https://data-api.binance.vision/api/v3/';
@@ -353,7 +342,7 @@ td.note{color:var(--muted);font-size:12px}
     const c=el('div','tradingview-widget-container');c.style.height='100%';
     const w=el('div','tradingview-widget-container__widget');w.style.height='100%';
     const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
-    s.textContent=JSON.stringify({autosize:true,symbol:sym,interval:'240',timezone:'Asia/Jakarta',theme:'dark',style:'1',locale:'id',backgroundColor:'#111214',gridColor:'rgba(255,255,255,0.04)',hide_side_toolbar:false,allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});
+    s.textContent=JSON.stringify({autosize:true,symbol:sym,interval:'D',studies:[{id:'MAExp@tv-basicstudies',inputs:{length:20}},{id:'MAExp@tv-basicstudies',inputs:{length:50}},{id:'RSI@tv-basicstudies',inputs:{length:14}}],timezone:'Asia/Jakarta',theme:'dark',style:'1',locale:'id',backgroundColor:'#111214',gridColor:'rgba(255,255,255,0.04)',hide_side_toolbar:false,allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});
     c.append(w,s); box.append(c);
   }
   $('tabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;
