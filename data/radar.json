@@ -4,11 +4,11 @@
    "id": "btc_price",
    "kelompok": "Crypto",
    "nama": "Harga Bitcoin",
-   "nilai": 46251,
+   "nilai": 50131,
    "satuan": "USD",
-   "tanggal": "2026-12-07",
-   "catatan": "Memantul dari low ~$40.900 (5 Des)",
-   "sumber": "BCA Sekuritas/IQPlus"
+   "tanggal": "2026-12-09",
+   "catatan": "Naik ~6% dalam sehari usai keputusan The Fed; tertinggi harian ~$50.990; low ~$40.900 (5 Des) belum ditembus",
+   "sumber": "Babypips / CoinGecko"
   },
   {
    "id": "btc_ath",
@@ -27,18 +27,48 @@
    "nilai": 85000,
    "satuan": "BTC",
    "tanggal": "2026-12-03",
-   "catatan": "Terbesar sejak Desember 2022",
+   "catatan": "Terbesar sejak Desember 2022; belum ada data baru",
    "sumber": "Glassnode via CoinGape"
+  },
+  {
+   "id": "spx",
+   "kelompok": "Indeks AS",
+   "nama": "S&P 500",
+   "nilai": 7258.07,
+   "satuan": "poin",
+   "tanggal": "2026-12-09",
+   "catatan": "+0,01%; sempat turun ~1,4% usai keputusan The Fed lalu pulih",
+   "sumber": "Yahoo Finance / CNBC"
+  },
+  {
+   "id": "ndx",
+   "kelompok": "Indeks AS",
+   "nama": "Nasdaq Composite",
+   "nilai": 24063.38,
+   "satuan": "poin",
+   "tanggal": "2026-12-09",
+   "catatan": "+0,16%",
+   "sumber": "Yahoo Finance / CNBC"
+  },
+  {
+   "id": "dji",
+   "kelompok": "Indeks AS",
+   "nama": "Dow Jones",
+   "nilai": 50735.17,
+   "satuan": "poin",
+   "tanggal": "2026-12-09",
+   "catatan": "−0,01%; sempat turun ~600 poin intrahari",
+   "sumber": "Yahoo Finance / AP"
   },
   {
    "id": "dxy",
    "kelompok": "Makro AS",
    "nama": "Indeks Dolar (DXY)",
-   "nilai": 104.67,
+   "nilai": 104.61,
    "satuan": "indeks",
-   "tanggal": "2026-12-07",
-   "catatan": "Tipis di atas resistance 104,50",
-   "sumber": "FX Daily Report"
+   "tanggal": "2026-12-09",
+   "catatan": "Sempat ke 105,24 usai The Fed lalu turun; masih di atas 104,50",
+   "sumber": "Babypips / FinScans"
   },
   {
    "id": "payrolls",
@@ -47,18 +77,18 @@
    "nilai": -6000,
    "satuan": "pekerjaan",
    "tanggal": "2026-12-04",
-   "catatan": "Perkiraan pasar +86–90 ribu",
-   "sumber": "BLS via Bisnis.com"
+   "catatan": "Perkiraan pasar +80–90 ribu; pengangguran 4,0%",
+   "sumber": "BLS via Unusual Whales"
   },
   {
    "id": "gold",
    "kelompok": "Komoditas",
    "nama": "Emas",
-   "nilai": 3781.02,
+   "nilai": 3843,
    "satuan": "USD/oz",
-   "tanggal": "2026-12-07",
-   "catatan": "+4,25% sejak awal Desember",
-   "sumber": "MeltValue"
+   "tanggal": "2026-12-09",
+   "catatan": "+2,3% sehari usai The Fed; di atas level awal Desember (~$3.627)",
+   "sumber": "Babypips"
   },
   {
    "id": "gold_ath",
@@ -74,21 +104,21 @@
    "id": "brent",
    "kelompok": "Komoditas",
    "nama": "Minyak Brent",
-   "nilai": 91.63,
+   "nilai": 89.91,
    "satuan": "USD/barel",
-   "tanggal": "2026-12-04",
-   "catatan": "Turun 2 hari beruntun; stok AS naik",
-   "sumber": "Nation Thailand"
+   "tanggal": "2026-12-09",
+   "catatan": "−0,9%; stok minyak AS naik lebih dari perkiraan",
+   "sumber": "InsiderFinance (ICE)"
   },
   {
    "id": "wti",
    "kelompok": "Komoditas",
    "nama": "Minyak WTI",
-   "nilai": 83.15,
+   "nilai": 82.17,
    "satuan": "USD/barel",
-   "tanggal": "2026-12-04",
-   "catatan": "Produksi AS rekor 14,09 juta barel/hari",
-   "sumber": "Nation Thailand"
+   "tanggal": "2026-12-09",
+   "catatan": "−0,15%",
+   "sumber": "InsiderFinance (CME)"
   }
  ],
  "etf_mingguan": [
@@ -123,77 +153,77 @@
    "kelompok": "Crypto",
    "sinyal": "BTC bertahan di atas $40.900 (higher low)",
    "status": "Terpenuhi",
-   "catatan": "Terakhir ~$46.251 (7 Des); tembus ke bawah = dasar belum terbentuk"
+   "catatan": "~$50.131 (9 Des); low ~$40.900 (5 Des) belum ditembus"
   },
   {
    "no": 2,
    "kelompok": "Crypto",
    "sinyal": "BTC kembali di atas $51.000–53.000",
    "status": "Belum",
-   "catatan": "Bekas support dan area realized price"
+   "catatan": "Tertinggi harian ~$50.990 (9 Des), belum menembus $51.000"
   },
   {
    "no": 3,
    "kelompok": "Crypto",
    "sinyal": "Dana ETF masuk 3–5 hari berturut-turut",
    "status": "Menunggu",
-   "catatan": "Dilaporkan IBIT & FBTC beli ~2.700 BTC (belum terverifikasi)"
+   "catatan": "Baru 2 hari: +$214 jt (7 Des), +$418 jt (8 Des); data 9 Des belum terbit"
   },
   {
    "no": 4,
    "kelompok": "Crypto",
    "sinyal": "Aliran dana ETF mingguan positif",
    "status": "Belum",
-   "catatan": "6 minggu beruntun dana keluar"
+   "catatan": "Minggu s.d. 4 Des −$1.799 jt; minggu berjalan sementara +$632 jt"
   },
   {
    "no": 5,
    "kelompok": "Crypto",
    "sinyal": "Dompet akumulasi menyerap BTC",
    "status": "Terpenuhi",
-   "catatan": "~85.000 BTC dalam 30 hari (Glassnode)"
+   "catatan": "~85.000 BTC dalam 30 hari (Glassnode); belum ada data baru"
   },
   {
    "no": 6,
    "kelompok": "Makro AS",
    "sinyal": "Nada The Fed melunak (dovish)",
-   "status": "Menunggu",
-   "catatan": "Keputusan FOMC dini hari 10 Des WIB"
+   "status": "Belum",
+   "catatan": "10 Des 02.00 WIB: naik 25 bps ke 4,00–4,25%; dot plot: dua kenaikan lagi di 2027"
   },
   {
    "no": 7,
    "kelompok": "Makro AS",
    "sinyal": "CPI AS di bawah perkiraan",
    "status": "Menunggu",
-   "catatan": "Rilis Kamis, 10 Des"
+   "catatan": "Rilis 10 Des 20.30 WIB; perkiraan 3,7% y/y"
   },
   {
    "no": 8,
    "kelompok": "Makro AS",
    "sinyal": "Pasar kerja AS melemah",
    "status": "Terpenuhi",
-   "catatan": "Payrolls Nov −6.000 vs perkiraan +86–90 ribu"
+   "catatan": "Payrolls Nov −6.000 vs perkiraan +80–90 ribu"
   },
   {
    "no": 9,
    "kelompok": "Makro AS",
    "sinyal": "DXY gagal bertahan di atas 104,50",
    "status": "Belum",
-   "catatan": "104,67 (7 Des); di bawah 103,40 = breakout gagal"
+   "catatan": "104,61 (9 Des); sempat 105,24 usai The Fed"
   },
   {
    "no": 10,
    "kelompok": "Komoditas",
    "sinyal": "Emas naik dari dasar",
    "status": "Terpenuhi",
-   "catatan": "+4,25% sejak 30 Nov"
+   "catatan": "$3.843 (9 Des), di atas awal Desember (~$3.627)"
   },
   {
    "no": 11,
    "kelompok": "Komoditas",
    "sinyal": "Minyak berhenti turun",
    "status": "Belum",
-   "catatan": "Brent turun 2 hari beruntun ke $91,63"
+   "catatan": "Brent $89,91 (9 Des) < $91,63 (4 Des)"
   }
  ],
  "level": [
@@ -265,27 +295,39 @@
  "agenda": [
   {
    "tanggal": "2026-12-10",
-   "waktu": "Dini hari WIB",
-   "acara": "Keputusan suku bunga The Fed + konferensi pers Warsh",
-   "kenapa": "Pasar perkirakan naik 25 bps; yang penting nada dan dot plot"
+   "waktu": "20.30 WIB",
+   "acara": "Data inflasi AS (CPI) November",
+   "kenapa": "Perkiraan 3,7% y/y; inflasi jadi dasar The Fed menaikkan bunga"
   },
   {
-   "tanggal": "2026-12-10",
-   "waktu": "Malam WIB",
-   "acara": "Data inflasi AS (CPI) November",
-   "kenapa": "Di bawah perkiraan bisa jadi pemicu seperti Oktober 2022"
+   "tanggal": "2026-12-11",
+   "waktu": "Pagi WIB",
+   "acara": "Data aliran dana ETF Bitcoin 9–10 Des",
+   "kenapa": "Menentukan apakah dana masuk berlanjut ke hari ketiga"
+  },
+  {
+   "tanggal": "2026-12-15",
+   "waktu": "20.30 WIB",
+   "acara": "Indeks harga produsen AS (PPI) November",
+   "kenapa": "Tekanan harga di tingkat produsen bisa merambat ke inflasi konsumen"
+  },
+  {
+   "tanggal": "2026-12-16",
+   "waktu": "20.30 WIB",
+   "acara": "Penjualan ritel AS November",
+   "kenapa": "Gambaran belanja konsumen AS di tengah bunga yang naik"
   }
  ],
- "diperbarui": "2026-12-09T18:15:00+07:00",
+ "diperbarui": "2026-12-10T12:00:00+07:00",
  "esai": {
-  "tanggal": "2026-12-09",
-  "judul": "Menjelang keputusan The Fed: dua cara membaca pasar yang sama",
+  "tanggal": "2026-12-10",
+  "judul": "The Fed menaikkan bunga dan memberi sinyal lanjutan, tapi pasar bereaksi tidak seragam",
   "paragraf": [
-   "Pasar memasuki pertengahan Desember dengan tekanan di hampir semua kelas aset. Bitcoin berada sekitar 63% di bawah rekor Oktober 2025 setelah sempat menyentuh kisaran $40.900 akhir pekan lalu, lalu memantul. Emas masih sekitar 32% di bawah rekor Januari, walau naik lebih dari 4% sejak awal bulan. Indeks dolar (DXY) berada di 104,67, tipis di atas level 104,50, dan ETF Bitcoin spot AS mencatat dana keluar enam minggu berturut-turut dengan total sekitar $7,8 miliar.",
-   "Sebagian pelaku pasar membaca kondisi ini sebagai tanda dasar mulai terbentuk. Argumen mereka: dompet akumulasi Bitcoin menyerap sekitar 85.000 BTC dalam 30 hari, terbanyak sejak Desember 2022; data lapangan kerja AS November turun 6.000, jauh di bawah perkiraan, sehingga ruang The Fed untuk terus menaikkan bunga dinilai makin sempit; dan secara waktu, jarak dari puncak Bitcoin sudah sebanding dengan durasi bear market sebelumnya.",
-   "Pihak lain melihat tekanan belum selesai. Penurunan Bitcoin di bear market sebelumnya mencapai sekitar 75–84% dari puncak, lebih dalam dari posisi sekarang. Aliran dana ETF belum berbalik secara konsisten, The Fed diperkirakan menaikkan bunga lagi, dan dolar yang baru menembus resistance bisa melanjutkan penguatan, yang biasanya menekan aset berisiko dan mata uang negara berkembang.",
-   "Kedua pembacaan itu sama-sama punya dasar, dan data beberapa hari ke depan akan lebih banyak bicara daripada analogi sejarah. Yang paling menentukan adalah keputusan dan proyeksi bunga The Fed dini hari nanti, data inflasi AS yang rilis sesudahnya, apakah Bitcoin mampu bertahan di atas titik terendah terbarunya, dan apakah aliran dana ETF berbalik positif lebih dari satu-dua hari.",
-   "Perbandingan dengan siklus sebelumnya, seperti 2022, sering dipakai untuk memperkirakan arah, tetapi setiap siklus punya pemicu dan pelaku yang berbeda. Esai ini tidak memihak salah satu skenario; tujuannya memetakan argumen dan data yang akan menguji keduanya. Bukan saran investasi."
+   "The Fed menaikkan suku bunga 25 basis poin ke kisaran 4,00–4,25% dalam keputusan yang diumumkan dini hari tadi waktu Indonesia, dengan suara bulat. Proyeksi para anggotanya (dot plot) menunjukkan dua kenaikan lagi pada 2027. Dari sisi kebijakan, pesan ini lebih ketat dari yang diharapkan sebagian pelaku pasar.",
+   "Reaksi pasar justru beragam. Indeks dolar (DXY) sempat naik ke 105,24 sesaat setelah pengumuman, lalu kembali ke 104,61, tipis di atas level 104,50. S&P 500 sempat turun sekitar 1,4% sebelum ditutup hampir datar di 7.258. Bitcoin naik sekitar 6% dalam sehari ke kisaran $50.131, dengan titik tertinggi harian sekitar $50.990, dan emas naik 2,3% ke sekitar $3.843.",
+   "Satu cara membaca reaksi ini: kenaikan bunga sudah diperkirakan dan tercermin di harga, sehingga setelah ketidakpastian rapat berlalu, aset berisiko dan emas bisa bergerak naik. Data yang sejalan dengan bacaan ini antara lain dana masuk ke ETF Bitcoin selama dua hari terakhir (sekitar $632 juta pada 7–8 Desember) dan data lapangan kerja AS November yang negatif, yang bisa membatasi ruang kenaikan bunga berikutnya.",
+   "Cara membaca lain: proyeksi dua kenaikan lagi berarti biaya dana tetap tinggi lebih lama, dan reaksi satu hari belum mengubah tren. Bitcoin belum menembus area $51.000, aliran dana ETF mingguan terakhir yang sudah lengkap masih negatif sekitar $1,8 miliar, dan dolar masih bertahan di atas level teknikal yang baru ditembus. Minyak juga melanjutkan pelemahan, dengan Brent di $89,91 karena stok AS naik lebih dari perkiraan.",
+   "Dua bacaan itu akan diuji dalam waktu dekat. Data inflasi AS (CPI) November dirilis malam ini pukul 20.30 WIB dengan perkiraan 3,7% per tahun; hasil di atas atau di bawah angka itu akan memengaruhi ekspektasi kenaikan bunga 2027. Data aliran dana ETF untuk 9–10 Desember juga akan menunjukkan apakah arus masuk berlanjut ke hari ketiga. Esai ini tidak memihak salah satu skenario dan bukan saran investasi."
   ]
  }
 }
