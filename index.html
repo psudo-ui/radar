@@ -48,7 +48,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 td.note{color:var(--muted);font-size:12px}
 .scroll{overflow-x:auto}
 .tag{font-family:var(--mono);font-size:10px;padding:1px 6px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
-.t-ya{color:var(--up)}.t-belum{color:var(--muted)}.t-tunggu{color:var(--warn)}
+.t-ya{color:var(--up)}.t-turun{color:var(--down)}.sig-score.down{color:var(--down)}.t-belum{color:var(--muted)}.t-tunggu{color:var(--warn)}
 .chart-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .chart-tabs button{font-family:var(--mono);font-size:11px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:5px 9px;cursor:pointer}
 .chart-tabs button.on{color:#000;background:var(--amber);border-color:var(--amber)}
@@ -128,6 +128,13 @@ td.note{color:var(--muted);font-size:12px}
     </section>
   </div>
 
+  <section class="panel" style="margin-top:12px" id="sinyal-turun">
+    <div class="ph"><span>Checklist sinyal penurunan</span><small id="sigd-date"></small></div>
+    <div class="sig-head"><span class="sig-score down" id="sigd-score">—</span><span class="muted">sinyal terpenuhi</span></div>
+    <div class="bar"><i id="sigd-bar" style="width:0;background:var(--down)"></i></div>
+    <div class="scroll"><table><thead><tr><th>Sinyal</th><th>Status</th></tr></thead><tbody id="sigd-body"></tbody></table></div>
+    <div class="kl-note" id="sig-neraca"></div>
+  </section>
 
   <section class="panel" style="margin-top:12px" id="keylevel">
     <div class="ph"><span>Key level &amp; bias BTC dan emas · harian / mingguan</span><small id="kl-upd">memuat…</small></div>
@@ -209,14 +216,21 @@ td.note{color:var(--muted);font-size:12px}
     if(!d){return;}
     $('updated').textContent='Data harian: '+tgl(d.diperbarui);
     const ath=(d.indikator||[]).find(r=>r.id==='btc_ath'); if(ath) ATH=Number(ath.nilai);
-    // sinyal
-    const sig=d.sinyal||[]; const ok=sig.filter(s=>s.status==='Terpenuhi').length;
-    $('sig-score').textContent=ok+'/'+sig.length;
-    $('sig-bar').style.width=(sig.length?ok/sig.length*100:0)+'%';
-    $('sig-date').textContent=tgl(d.diperbarui);
+    // sinyal pemulihan & penurunan
     const cls={Terpenuhi:'t-ya',Belum:'t-belum',Menunggu:'t-tunggu'};
-    const sb=$('sig-body'); sb.replaceChildren();
-    sig.forEach(s=>{const tr=el('tr');const a=el('td');a.append(el('div',null,s.sinyal),el('div','note',s.catatan));const b=el('td');b.append(el('span','tag '+(cls[s.status]||'t-belum'),s.status));tr.append(a,b);sb.append(tr);});
+    const clsD={Terpenuhi:'t-turun',Belum:'t-belum',Menunggu:'t-tunggu'};
+    function sigList(list,pre,c){
+      const ok=list.filter(s=>s.status==='Terpenuhi').length;
+      $(pre+'-score').textContent=list.length?ok+'/'+list.length:'—';
+      $(pre+'-bar').style.width=(list.length?ok/list.length*100:0)+'%';
+      $(pre+'-date').textContent=tgl(d.diperbarui);
+      const sb=$(pre+'-body'); sb.replaceChildren();
+      list.forEach(s=>{const tr=el('tr');const a=el('td');a.append(el('div',null,s.sinyal),el('div','note',s.catatan));const b=el('td');b.append(el('span','tag '+(c[s.status]||'t-belum'),s.status));tr.append(a,b);sb.append(tr);});
+      return ok;
+    }
+    const up=d.sinyal||[], dn=d.sinyal_turun||[];
+    const okU=sigList(up,'sig',cls), okD=sigList(dn,'sigd',clsD);
+    $('sig-neraca').textContent=dn.length?('Neraca hari ini: '+okU+' dari '+up.length+' sinyal pemulihan dan '+okD+' dari '+dn.length+' sinyal penurunan terpenuhi. Keduanya dinilai dengan aturan tetap dari data terakhir.'):'';
     // indikator
     const ib=$('ind-body'); ib.replaceChildren();
     (d.indikator||[]).filter(r=>r.kelompok==='Crypto'||/^gold/.test(r.id)).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.nama),el('td','num',fmtInd(r)),el('td','note',(r.catatan||'')+' · '+tgl(r.tanggal)));ib.append(tr);});

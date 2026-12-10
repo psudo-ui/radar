@@ -329,5 +329,70 @@
    "Cara membaca lain: proyeksi dua kenaikan lagi berarti biaya dana tetap tinggi lebih lama, dan reaksi satu hari belum mengubah tren. Bitcoin belum menembus area $51.000, aliran dana ETF mingguan terakhir yang sudah lengkap masih negatif sekitar $1,8 miliar, dan dolar masih bertahan di atas level teknikal yang baru ditembus. Minyak juga melanjutkan pelemahan, dengan Brent di $89,91 karena stok AS naik lebih dari perkiraan.",
    "Dua bacaan itu akan diuji dalam waktu dekat. Data inflasi AS (CPI) November dirilis malam ini pukul 20.30 WIB dengan perkiraan 3,7% per tahun; hasil di atas atau di bawah angka itu akan memengaruhi ekspektasi kenaikan bunga 2027. Data aliran dana ETF untuk 9–10 Desember juga akan menunjukkan apakah arus masuk berlanjut ke hari ketiga. Esai ini tidak memihak salah satu skenario dan bukan saran investasi."
   ]
- }
+ },
+ "sinyal_turun": [
+  {
+   "no": 1,
+   "kelompok": "Crypto",
+   "sinyal": "BTC menembus low terbaru $40.900",
+   "status": "Belum",
+   "catatan": "~$50.131 (9 Des), sekitar 23% di atas low 5 Des"
+  },
+  {
+   "no": 2,
+   "kelompok": "Crypto",
+   "sinyal": "Dana ETF keluar 3 hari bursa beruntun",
+   "status": "Belum",
+   "catatan": "Dua hari terakhir dana masuk: +$214 jt (7 Des), +$418 jt (8 Des)"
+  },
+  {
+   "no": 3,
+   "kelompok": "Crypto",
+   "sinyal": "Aliran dana ETF mingguan negatif",
+   "status": "Terpenuhi",
+   "catatan": "Minggu lengkap terakhir (s.d. 4 Des) −$1.799 jt; minggu berjalan sementara +$632 jt"
+  },
+  {
+   "no": 4,
+   "kelompok": "Makro AS",
+   "sinyal": "The Fed hawkish (naik atau sinyal kenaikan lanjutan)",
+   "status": "Terpenuhi",
+   "catatan": "10 Des: naik 25 bps ke 4,00–4,25%; dot plot dua kenaikan lagi di 2027"
+  },
+  {
+   "no": 5,
+   "kelompok": "Makro AS",
+   "sinyal": "CPI AS di atas perkiraan",
+   "status": "Menunggu",
+   "catatan": "Rilis 10 Des 20.30 WIB; perkiraan 3,7% y/y"
+  },
+  {
+   "no": 6,
+   "kelompok": "Makro AS",
+   "sinyal": "DXY ditutup di atas 106",
+   "status": "Belum",
+   "catatan": "104,61 (9 Des); tertinggi intrahari 105,24"
+  },
+  {
+   "no": 7,
+   "kelompok": "Makro AS",
+   "sinyal": "S&P 500 turun lebih dari 2% dalam sehari",
+   "status": "Belum",
+   "catatan": "9 Des ditutup +0,01% di 7.258 (sempat −1,4% intrahari)"
+  },
+  {
+   "no": 8,
+   "kelompok": "Komoditas",
+   "sinyal": "Emas turun di bawah level awal bulan",
+   "status": "Belum",
+   "catatan": "$3.843 (9 Des) vs ~$3.627 awal Desember"
+  },
+  {
+   "no": 9,
+   "kelompok": "Komoditas",
+   "sinyal": "Brent naik di atas $100 (tekanan inflasi)",
+   "status": "Belum",
+   "catatan": "$89,91 (9 Des)"
+  }
+ ]
 }
