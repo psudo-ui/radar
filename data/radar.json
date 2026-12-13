@@ -4,11 +4,11 @@
    "id": "btc_price",
    "kelompok": "Crypto",
    "nama": "Harga Bitcoin",
-   "nilai": 46788,
+   "nilai": 48131,
    "satuan": "USD",
-   "tanggal": "2026-12-11",
-   "catatan": "Penutupan harian, −1,3%; low ~$40.900 (5 Des) belum ditembus",
-   "sumber": "CoinGlass / Fortune"
+   "tanggal": "2026-12-12",
+   "catatan": "+5,35% dalam 24 jam (rentang $45.617–48.192); minggu positif pertama dalam 10 pekan",
+   "sumber": "Coinbase / Investing.com"
   },
   {
    "id": "btc_ath",
@@ -67,8 +67,8 @@
    "nilai": 105.49,
    "satuan": "indeks",
    "tanggal": "2026-12-11",
-   "catatan": "−0,2%; masih di atas 104,50",
-   "sumber": "Reuters via IUX"
+   "catatan": "−0,17% (11 Des) setelah puncak 21 bulan 105,76 (10 Des)",
+   "sumber": "CNBC / Trading Economics"
   },
   {
    "id": "payrolls",
@@ -84,11 +84,11 @@
    "id": "gold",
    "kelompok": "Komoditas",
    "nama": "Emas",
-   "nilai": 3717,
+   "nilai": 3727.1,
    "satuan": "USD/oz",
    "tanggal": "2026-12-11",
-   "catatan": "+0,9%; di atas level awal Desember (~$3.627)",
-   "sumber": "Eastern Herald / Kitco"
+   "catatan": "Spot +1,22% (11 Des); di atas level awal Desember (~$3.627); sepekan ~−1,4%",
+   "sumber": "Kitco"
   },
   {
    "id": "gold_ath",
@@ -107,7 +107,7 @@
    "nilai": 84.77,
    "satuan": "USD/barel",
    "tanggal": "2026-12-11",
-   "catatan": "−6,0%; sepekan −7,5%",
+   "catatan": "−6,0% (11 Des), terendah sejak Agustus; sepekan −7,5%",
    "sumber": "EnergyNow"
   },
   {
@@ -122,10 +122,6 @@
   }
  ],
  "etf_mingguan": [
-  {
-   "minggu_berakhir": "2026-10-30",
-   "aliran_juta_usd": -202
-  },
   {
    "minggu_berakhir": "2026-11-06",
    "aliran_juta_usd": -1280
@@ -145,6 +141,10 @@
   {
    "minggu_berakhir": "2026-12-04",
    "aliran_juta_usd": -1799
+  },
+  {
+   "minggu_berakhir": "2026-12-11",
+   "aliran_juta_usd": 571
   }
  ],
  "sinyal": [
@@ -153,28 +153,28 @@
    "kelompok": "Crypto",
    "sinyal": "BTC bertahan di atas $40.900 (higher low)",
    "status": "Terpenuhi",
-   "catatan": "$46.788 (tutup 11 Des); low ~$40.900 (5 Des) belum ditembus"
+   "catatan": "$48.131 (12 Des); low ~$40.900 (5 Des) belum ditembus"
   },
   {
    "no": 2,
    "kelompok": "Crypto",
    "sinyal": "BTC kembali di atas $51.000–53.000",
    "status": "Belum",
-   "catatan": "$46.788 (11 Des), ~8% di bawah $51.000"
+   "catatan": "$48.131 (12 Des), ~6% di bawah $51.000"
   },
   {
    "no": 3,
    "kelompok": "Crypto",
    "sinyal": "Dana ETF masuk 3–5 hari berturut-turut",
    "status": "Belum",
-   "catatan": "Rentetan 3 hari masuk (7–9 Des) terputus: −$41 jt (10 Des)"
+   "catatan": "Dua hari terakhir keluar: −$41 jt (10 Des), −$197 jt (11 Des)"
   },
   {
    "no": 4,
    "kelompok": "Crypto",
    "sinyal": "Aliran dana ETF mingguan positif",
-   "status": "Belum",
-   "catatan": "Minggu lengkap terakhir (s.d. 4 Des) −$1.799 jt; minggu berjalan sementara ~+$768 jt"
+   "status": "Terpenuhi",
+   "catatan": "Minggu 7–11 Des +$571 jt; minggu sebelumnya −$1.799 jt"
   },
   {
    "no": 5,
@@ -202,7 +202,7 @@
    "kelompok": "Makro AS",
    "sinyal": "Pasar kerja AS melemah",
    "status": "Terpenuhi",
-   "catatan": "Payrolls Nov −6.000 vs perkiraan +80–90 ribu"
+   "catatan": "Payrolls Nov −6.000 vs perkiraan +82–90 ribu"
   },
   {
    "no": 9,
@@ -216,7 +216,7 @@
    "kelompok": "Komoditas",
    "sinyal": "Emas naik dari dasar",
    "status": "Terpenuhi",
-   "catatan": "~$3.717 (11 Des), di atas awal Desember (~$3.627)"
+   "catatan": "$3.727 (11 Des), di atas awal Desember (~$3.627)"
   },
   {
    "no": 11,
@@ -294,10 +294,10 @@
  ],
  "agenda": [
   {
-   "tanggal": "2026-12-12",
+   "tanggal": "2026-12-15",
    "waktu": "Pagi WIB",
-   "acara": "Data aliran dana ETF Bitcoin 11 Des",
-   "kenapa": "Melengkapi total minggu 7–11 Des"
+   "acara": "Data aliran dana ETF Bitcoin 14 Des",
+   "kenapa": "Menentukan apakah arus keluar menjadi tiga hari beruntun"
   },
   {
    "tanggal": "2026-12-15",
@@ -310,6 +310,12 @@
    "waktu": "20.30 WIB",
    "acara": "Penjualan ritel AS November",
    "kenapa": "Gambaran belanja konsumen; perkiraan 0,0% m/m"
+  },
+  {
+   "tanggal": "2026-12-16",
+   "waktu": "21.45 WIB",
+   "acara": "PMI flash AS Desember",
+   "kenapa": "Indikasi awal aktivitas manufaktur dan jasa"
   },
   {
    "tanggal": "2026-12-17",
@@ -328,18 +334,24 @@
    "waktu": "Jam belum pasti",
    "acara": "Keputusan bunga Bank of Japan",
    "kenapa": "Pasar memperkirakan kenaikan 25 bps ke 1,50%"
+  },
+  {
+   "tanggal": "2026-12-18",
+   "waktu": "Sesi AS",
+   "acara": "Triple witching (jatuh tempo opsi & futures)",
+   "kenapa": "Volume dan volatilitas saham AS biasanya meningkat"
   }
  ],
- "diperbarui": "2026-12-12T07:25:00+07:00",
+ "diperbarui": "2026-12-13T07:25:00+07:00",
  "esai": {
-  "tanggal": "2026-12-12",
-  "judul": "Pasar mereda sehari setelah aksi jual, minyak turun 6%",
+  "tanggal": "2026-12-13",
+  "judul": "Akhir pekan: ETF Bitcoin catat minggu positif pertama setelah lima minggu dana keluar",
   "paragraf": [
-   "Sehari setelah penurunan hampir 3% di saham AS, pasar bergerak lebih tenang pada 11 Desember. S&P 500 naik 0,28% ke 7.066 dan Nasdaq naik 1,09% dengan saham semikonduktor memimpin, sementara Dow Jones turun 0,31%. Dalam sepekan, ketiga indeks masih turun antara 2,5% dan 3,5%.",
-   "Pergerakan terbesar justru terjadi di minyak. Brent turun 6% ke $84,77 per barel dan WTI turun 5,75% ke $77,20, sehingga dalam sepekan keduanya turun lebih dari 7%. Indeks dolar (DXY) turun tipis 0,2% ke 105,49 setelah sehari sebelumnya mencapai level tertinggi sejak Maret 2025. Emas naik 0,9% ke sekitar $3.717, dan Bitcoin ditutup di $46.788, turun 1,3%.",
-   "Bacaan yang lebih optimis menyoroti bahwa aksi jual tidak berlanjut. Nasdaq kembali naik, emas bertahan di atas level awal bulan, Bitcoin masih sekitar 14% di atas titik terendah 5 Desember, dan penurunan harga minyak bisa mengurangi tekanan inflasi ke depan.",
-   "Bacaan yang lebih hati-hati menyoroti hal lain. Rentetan tiga hari dana masuk ke ETF Bitcoin terputus pada 10 Desember dengan arus keluar sekitar $41 juta. Dolar masih bertahan di atas 105, The Fed tetap memproyeksikan dua kenaikan lagi pada 2027, dan penurunan tajam harga minyak juga bisa dibaca sebagai tanda permintaan yang melemah.",
-   "Beberapa data akan menguji kedua bacaan itu. Data aliran dana ETF untuk 11 Desember akan melengkapi gambaran minggu ini. Pekan depan ada indeks harga produsen dan penjualan ritel AS, lalu keputusan bunga Bank of England, Bank Sentral Eropa, dan Bank of Japan, yang menurut perkiraan pasar sama-sama menaikkan bunga. Esai ini tidak memihak salah satu skenario dan bukan saran investasi."
+   "Pasar saham AS tutup akhir pekan, sehingga sebagian besar angka hari ini masih dari penutupan Jumat, 11 Desember. Dalam sepekan, S&P 500 turun 3,2% ke 7.066, Nasdaq turun 2,5%, dan Dow Jones turun 3,5%. Brent turun 7,5% sepanjang minggu ke $84,77, level terendah sejak Agustus, sementara indeks dolar (DXY) berakhir di 105,49 setelah sempat mencapai 105,76, tertinggi dalam 21 bulan.",
+   "Bitcoin, yang diperdagangkan sepanjang akhir pekan, naik sekitar 5% dalam 24 jam ke kisaran $48.131 pada 12 Desember. ETF Bitcoin spot AS mencatat dana masuk bersih sekitar $571 juta untuk minggu 7–11 Desember, minggu positif pertama setelah lima minggu berturut-turut dana keluar dengan total lebih dari $7,5 miliar. Emas ditutup di sekitar $3.727, naik 1,2% pada Jumat tetapi turun sekitar 1,4% dalam sepekan.",
+   "Pembaca yang lebih optimis bisa menunjuk pada berbaliknya aliran dana ETF secara mingguan, Bitcoin yang tetap jauh di atas titik terendah 5 Desember, dan harga minyak yang turun tajam, yang bila bertahan dapat meredakan tekanan inflasi.",
+   "Pembaca yang lebih hati-hati bisa menunjuk pada hal yang berlawanan. Dua hari terakhir minggu itu justru mencatat dana keluar dari ETF, sekitar $41 juta dan $197 juta. Saham AS mencatat penurunan mingguan, dolar bertahan dekat level tertinggi dalam lebih dari setahun, dan The Fed masih memproyeksikan dua kenaikan bunga lagi pada 2027. Turunnya minyak juga bisa mencerminkan permintaan yang melemah.",
+   "Pekan depan padat. Data aliran dana ETF untuk 14 Desember akan menunjukkan apakah arus keluar berlanjut ke hari ketiga. Data harga produsen dan penjualan ritel AS rilis 15–16 Desember, disusul keputusan bunga Bank of England, Bank Sentral Eropa, dan Bank of Japan pada 17–18 Desember, serta jatuh tempo opsi dan futures kuartalan di AS. Esai ini tidak memihak salah satu skenario dan bukan saran investasi."
   ]
  },
  "sinyal_turun": [
@@ -348,21 +360,21 @@
    "kelompok": "Crypto",
    "sinyal": "BTC menembus low terbaru $40.900",
    "status": "Belum",
-   "catatan": "$46.788 (11 Des)"
+   "catatan": "$48.131 (12 Des)"
   },
   {
    "no": 2,
    "kelompok": "Crypto",
    "sinyal": "Dana ETF keluar 3 hari bursa beruntun",
    "status": "Menunggu",
-   "catatan": "Baru 1 hari: −$41 jt (10 Des); data 11 Des belum terbit"
+   "catatan": "Sudah 2 hari: −$41 jt (10 Des), −$197 jt (11 Des); data 14 Des terbit 15 Des"
   },
   {
    "no": 3,
    "kelompok": "Crypto",
    "sinyal": "Aliran dana ETF mingguan negatif",
-   "status": "Terpenuhi",
-   "catatan": "Minggu lengkap terakhir (s.d. 4 Des) −$1.799 jt"
+   "status": "Belum",
+   "catatan": "Minggu 7–11 Des +$571 jt"
   },
   {
    "no": 4,
@@ -383,21 +395,21 @@
    "kelompok": "Makro AS",
    "sinyal": "DXY ditutup di atas 106",
    "status": "Belum",
-   "catatan": "105,49 (11 Des)"
+   "catatan": "105,49 (11 Des); puncak 105,76 (10 Des)"
   },
   {
    "no": 7,
    "kelompok": "Makro AS",
    "sinyal": "S&P 500 turun lebih dari 2% dalam sehari",
    "status": "Belum",
-   "catatan": "11 Des: +0,28% ke 7.066 (10 Des: −2,91%)"
+   "catatan": "11 Des: +0,28% ke 7.066"
   },
   {
    "no": 8,
    "kelompok": "Komoditas",
    "sinyal": "Emas turun di bawah level awal bulan",
    "status": "Belum",
-   "catatan": "$3.717 (11 Des) vs ~$3.627 awal Desember"
+   "catatan": "$3.727 (11 Des) vs ~$3.627 awal Desember"
   },
   {
    "no": 9,
